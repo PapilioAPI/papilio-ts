@@ -29,7 +29,8 @@ _TYPE_NAMES: dict[object, str] = {
 def _type_name(hint: object) -> str:
     origin: object = get_origin(hint)
     if origin is list:
-        (item,) = cast(tuple[object], get_args(hint))
+        arguments = get_args(hint)
+        (item,) = cast(tuple[object], arguments)
         return f"{_type_name(item)}[]"
     if is_typeddict(hint):
         return "object"
@@ -44,12 +45,14 @@ def build_field(
     options: Field = {}
     for item in annotation.metadata:
         if isinstance(item, dict):
-            options.update(cast(Field, item))
+            typed_item = cast(Field, item)
+            options.update(typed_item)
 
     optional = "not_required" in annotation.qualifiers or (
         optional and "required" not in annotation.qualifiers
     )
-    if is_union_origin(get_origin(value)):
+    origin = get_origin(value)
+    if is_union_origin(origin):
         args: tuple[object, ...] = get_args(value)
         if type(None) in args:
             optional = True

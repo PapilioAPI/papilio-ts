@@ -29,7 +29,8 @@ def schema(
     """Build the native collection schema during deployment."""
     model = repository.model
     hints = get_type_hints(model, include_extras=True)
-    optional = cast(frozenset[str], getattr(model, "__optional_keys__", ()))
+    raw_optional_keys = getattr(model, "__optional_keys__", ())
+    optional = cast(frozenset[str], raw_optional_keys)
     fields = [
         build_field(name, hint, name in optional, locale)
         for name, hint in hints.items()

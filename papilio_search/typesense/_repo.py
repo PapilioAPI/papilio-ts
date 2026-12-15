@@ -40,11 +40,13 @@ class Repo(Generic[T]):
         return self._native
 
     async def create(self, document: T, /) -> T:
-        result = await self._native.documents.create(cast(DocumentSchema, document))
+        typed_document = cast(DocumentSchema, document)
+        result = await self._native.documents.create(typed_document)
         return cast(T, result)
 
     async def upsert(self, document: T, /) -> T:
-        result = await self._native.documents.upsert(cast(DocumentSchema, document))
+        typed_document = cast(DocumentSchema, document)
+        result = await self._native.documents.upsert(typed_document)
         return cast(T, result)
 
     async def get_by_id(self, id: str, /) -> T:
@@ -54,7 +56,8 @@ class Repo(Generic[T]):
 
     async def update_by_id(self, id: str, changes: Mapping[str, object], /) -> T:
         """Apply a partial document update and return the updated document."""
-        result = await self._document(id).update(cast(DocumentSchema, changes))
+        typed_changes = cast(DocumentSchema, changes)
+        result = await self._document(id).update(typed_changes)
         return cast(T, result)
 
     async def delete_by_id(self, id: str, /) -> T:

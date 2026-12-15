@@ -32,7 +32,11 @@ async def _batches(
                 batch = []
     else:
         iterator = iter(documents)
-        while chunk := list(islice(iterator, size)):
+        while True:
+            chunk_items = islice(iterator, size)
+            chunk = list(chunk_items)
+            if not chunk:
+                break
             yield chunk
     if batch:
         yield batch
@@ -54,7 +58,8 @@ async def import_documents(
 
     position = 0
     async for batch in _batches(documents, chunk_size):
-        response = await target.import_(cast(list[DocumentSchema], batch), options)
+        typed_batch = cast(list[DocumentSchema], batch)
+        response = await target.import_(typed_batch, options)
         if len(response) != len(batch):
             raise RuntimeError("Typesense returned the wrong number of import results.")
         for source, item in zip(batch, response, strict=True):
