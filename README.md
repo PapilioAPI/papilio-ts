@@ -1,29 +1,48 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio TS">
+    <img src="assets/banner-light.svg" width="540" alt="Papilio Typesense">
   </picture>
-  <h1>Papilio TS</h1>
-  <p>Typesense collections, document imports and grouped search.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
+  <h1>Papilio Typesense</h1>
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.11+.
-The feature API is still in design.
+Declare fields and collections, import batches with per-document results and query normal or grouped hits.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-search/tree/main/papilio_search/typesense)
+Define a document and collection together. Generate the collection schema before importing records or issuing grouped queries.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
 python -m pip install .
-python -c "import papilio_ts"
 ```
 
-A successful import exits silently.
+## Example
+
+```python
+import papilio_ts as ts
+
+class Book(ts.Document, closed=True):
+    title: str
+    author: ts.FacetText
+
+class Books(ts.Repo[Book]):
+    collection = "books"
+
+assert ts.collections.schema(Books)["name"] == "books"
+```
+
+## Optional features
+
+`dishka`
+
+Example installation
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-ts/issues)
