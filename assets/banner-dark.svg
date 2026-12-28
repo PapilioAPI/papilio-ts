@@ -8,10 +8,10 @@
       <stop stop-color="#ffffff"/><stop offset="1" stop-color="#d0dbe0"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" x2="100%" y1="100%" y2="0">
-      <stop stop-color="#5edcf5"/><stop offset="1" stop-color="#a497ff"/>
+      <stop stop-color="#77a9e9"/><stop offset="1" stop-color="#b1a3f0"/>
     </linearGradient>
     <linearGradient id="word-accent" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
-      <stop stop-color="#5edcf5"/><stop offset="1" stop-color="#a497ff"/>
+      <stop stop-color="#77a9e9"/><stop offset="1" stop-color="#b1a3f0"/>
     </linearGradient>
   </defs>
   <g fill="url(#family)">
@@ -24,7 +24,7 @@
   <g transform="translate(331 105) rotate(-23)" fill="none" stroke="#145941" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-13 -8Q0 -17 13 -8V9Q0 18 -13 9ZM-13 -8Q0 1 13 -8M-13 0Q0 9 13 0"/>
   </g>
-  <g transform="translate(426 140.0) scale(5.0000)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(431 135.2) scale(5.4000)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
     <path transform="translate(0)" stroke="url(#word-family)" d="M2.6 7V23.6M2.6 12.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0-11.2 0"/>
     <path transform="translate(17)" stroke="url(#word-family)" d="M13.8 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M13.8 7v11"/>
     <path transform="translate(34)" stroke="url(#word-family)" d="M2.6 7V23.6M2.6 12.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0-11.2 0"/>
@@ -34,6 +34,6 @@
     <path transform="translate(72)" stroke="url(#word-family)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0"/>
     <path transform="translate(89)" stroke="url(#word-family)" d="M2.2 12.4h5.1"/>
     <path transform="translate(101)" stroke="url(#word-accent)" d="M4 3V14Q4 18 10 18M1 7H10"/>
-    <path transform="translate(114)" stroke="url(#word-accent)" d="M12 8C8 5 2 7 3 10C4 13 13 11 13 15C13 18 7 19 2 17"/>
+    <path transform="translate(113)" stroke="url(#word-accent)" d="M12 8C8 5 2 7 3 10C4 13 13 11 13 15C13 18 7 19 2 17"/>
   </g>
 </svg>
