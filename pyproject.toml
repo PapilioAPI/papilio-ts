@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.32,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "papilio-ts"
+version = "0.1.0.dev0"
+description = "Typesense collections, document imports and grouped search"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/PapilioAPI/papilio-ts"
+Issues = "https://github.com/PapilioAPI/papilio-ts/issues"
+
+[dependency-groups]
+test = ["pytest>=9,<10"]
+dev = [
+    { include-group = "test" },
+    "pyright>=1.1.390,<2",
+    "ruff>=0.15,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/papilio_ts"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
