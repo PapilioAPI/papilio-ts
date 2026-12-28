@@ -28,23 +28,20 @@ class ImportItem:
 async def _batches(
     documents: ImportSource, size: int
 ) -> AsyncGenerator[list[Mapping[str, object]], None]:
-    batch: list[Mapping[str, object]] = []
     if isinstance(documents, AsyncIterable):
+        batch: list[Mapping[str, object]] = []
         async for document in documents:
             batch.append(document)
             if len(batch) == size:
                 yield batch
                 batch = []
-    else:
-        iterator = iter(documents)
-        while True:
-            chunk_items = islice(iterator, size)
-            chunk = list(chunk_items)
-            if not chunk:
-                break
-            yield chunk
-    if batch:
-        yield batch
+        if batch:
+            yield batch
+        return
+
+    iterator = iter(documents)
+    while chunk := list(islice(iterator, size)):
+        yield chunk
 
 
 async def import_documents(
@@ -67,7 +64,7 @@ async def import_documents(
         response = await target.import_(typed_batch, options)
         if len(response) != len(batch):
             raise RuntimeError("Typesense returned the wrong number of import results.")
-        for source, item in zip(batch, response, strict=True):
+        for source, item in zip(batch, response):
             if item["success"] is True:
                 yield ImportItem(position, True, item["id"])
             else:

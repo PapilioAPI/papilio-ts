@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncGenerator, Mapping
 from typing import ClassVar, Generic, TypeVar, Unpack, cast, get_args, get_origin
 
 from typesense.async_.collection import AsyncCollection
@@ -82,7 +82,7 @@ class Repo(Generic[T]):
         action: Action = "create",
         chunk_size: int = 500,
         dirty_values: DirtyValues | None = None,
-    ) -> AsyncIterator[ImportItem]:
+    ) -> AsyncGenerator[ImportItem, None]:
         """Import bounded chunks and yield an outcome for each input position."""
         return import_documents(
             self._native.documents,
