@@ -10,29 +10,35 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+dependencies = ["typesense>=2.2,<3", "httpx>=0.28.1,<1", "typing-extensions>=4.13,<5", "typing-inspection>=0.4.2,<1"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-ts"
+Documentation = "https://github.com/PapilioAPI/papilio-ts/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-ts/issues"
+
+[project.optional-dependencies]
+dishka = ["dishka>=1.8,<2"]
 
 [dependency-groups]
 test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/papilio_ts"]
+packages = ["papilio_ts"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
+only-include = ["papilio_ts", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
 
 [tool.ruff]
 target-version = "py311"
@@ -41,6 +47,6 @@ target-version = "py311"
 select = ["E", "F", "I"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["papilio_ts", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"

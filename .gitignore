@@ -6,8 +6,3 @@ __pycache__/
 .coverage
 build/
 dist/
-.venv-*/
-*.egg-info/
-.env
-.env.*
-!.env.example
