@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-ts"
-version = "0.1.0"
+version = "0.0.1"
 description = "Typesense collections, document imports and grouped search"
 readme = "README.md"
 requires-python = ">=3.11"
