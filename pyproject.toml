@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-ts"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Typesense collections, document imports and grouped search"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -50,3 +50,6 @@ select = ["E", "F", "I"]
 include = ["papilio_ts", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
+
+[tool.flow.test]
+extras = ["dishka"]
