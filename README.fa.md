@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Typesense">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Typesense">
   </picture>
   <h1>Papilio Typesense</h1>
 </div>
@@ -12,9 +12,9 @@
 
 سند و مجموعه را کنار هم تعریف کنید. پیش از ورود داده یا جست‌وجوی گروهی، ساختار مجموعه را بسازید.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install .
@@ -44,5 +44,9 @@ assert ts.collections.schema(Books)["name"] == "books"
 ```sh
 python -m pip install ".[dishka]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-es`](https://github.com/PapilioAPI/papilio-es) · [`papilio-chroma`](https://github.com/PapilioAPI/papilio-chroma) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-ts/issues)

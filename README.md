@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Typesense">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Typesense">
   </picture>
   <h1>Papilio Typesense</h1>
 </div>
@@ -12,9 +12,9 @@ Declare fields and collections, import batches with per-document results and que
 
 Define a document and collection together. Generate the collection schema before importing records or issuing grouped queries.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install .
@@ -44,5 +44,9 @@ Example installation
 ```sh
 python -m pip install ".[dishka]"
 ```
+
+## Related packages
+
+[`papilio-es`](https://github.com/PapilioAPI/papilio-es) · [`papilio-chroma`](https://github.com/PapilioAPI/papilio-chroma) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-ts/issues)
