@@ -5,7 +5,7 @@
   </picture>
   <h1>Papilio Typesense</h1>
   <p dir="ltr">
-    <a href="https://github.com/PapilioAPI/papilio-ts/blob/main/CHANGELOG.md"><img alt="Repository version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2458B8"></a>
+    <a href="https://github.com/PapilioAPI/papilio-ts/blob/main/CHANGELOG.md"><img alt="Repository version 0.0.1" src="https://img.shields.io/badge/version-0.0.1-2458B8"></a>
     <a href="https://pypi.org/project/papilio-ts/"><img alt="PyPI" src="https://img.shields.io/pypi/v/papilio-ts?color=2458B8"></a>
     <a href="https://t.me/papilio_framework"><img alt="Papilio Telegram channel" src="https://img.shields.io/badge/Telegram-Papilio-26A5E4?logo=telegram&amp;logoColor=white"></a>
     <a href="https://pypi.org/project/papilio-ts/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white"></a>
